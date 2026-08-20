@@ -1,0 +1,9 @@
+{
+  "name": "Bíblia Avançada — Gênesis Completo",
+  "short_name": "Bíblia Avançada",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#071521",
+  "theme_color": "#102a43",
+  "lang": "pt-BR"
+}

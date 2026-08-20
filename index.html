@@ -1,0 +1,594 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102a43"><title>Bíblia Última Geração</title><link rel="manifest" href="manifest.json"><style>
+:root{--bg:#071521;--panel:#0d2233;--panel2:#123047;--text:#eef7ff;--muted:#9db2c2;--accent:#e8b04a;--line:#23465d;--paper:#fffaf0;--ink:#222;--mark:#ffe28a}body.light{--bg:#f3f6f8;--panel:#fff;--panel2:#eaf1f5;--text:#152533;--muted:#5d7282;--line:#cbd9e2;--paper:#fff;--ink:#222}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text)}header{position:sticky;top:0;z-index:20;padding:14px 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.head{max-width:1100px;margin:auto;display:flex;align-items:center;gap:12px}.brand{font-weight:950;font-size:21px;flex:1}.ver{font-size:11px;padding:5px 9px;border-radius:999px;background:var(--accent);color:#1b1b1b;font-weight:900}button,input,select,textarea{font:inherit}button,.btn,select,input,textarea{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text);padding:11px}button{cursor:pointer;font-weight:800}button.primary{background:var(--accent);color:#1a1a1a;border-color:transparent}main{max-width:1100px;margin:auto;padding:16px 16px 92px}.screen{display:none}.screen.active{display:block}.hero{border:1px solid var(--line);border-radius:24px;padding:22px;background:linear-gradient(145deg,var(--panel),var(--panel2));box-shadow:0 16px 50px #0003}.hero h1{margin:5px 0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:14px}.card{padding:15px;border-radius:18px;background:var(--panel);border:1px solid var(--line);min-height:108px;cursor:pointer}.card .ico{font-size:25px}.card b{display:block;margin-top:7px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}.stat strong{font-size:20px;display:block;color:var(--accent)}.bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.bar>*{min-width:0}.reader{background:var(--paper);color:var(--ink);border-radius:22px;padding:22px;font-size:19px;line-height:1.85}.reader.focus{font-size:22px;max-width:760px;margin:auto}.verse{padding:7px 6px;border-radius:10px;position:relative}.verse:hover{background:#00000008}.verse.selected{outline:2px solid #d69d34}.verse.mark{background:var(--mark)}.num{font-size:11px;font-weight:900;color:#8c7040;vertical-align:super;margin-right:4px}.tools{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.sectionHead{display:flex;align-items:center;justify-content:space-between;gap:8px}.result,.item{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px;margin:8px 0}textarea{width:100%;min-height:110px}.progress{height:10px;border-radius:99px;background:var(--panel2);overflow:hidden}.progress i{display:block;height:100%;background:var(--accent)}nav{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:30;display:flex;gap:5px;padding:7px;border:1px solid var(--line);border-radius:20px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px)}nav button{padding:9px 12px}.pill{display:inline-block;padding:5px 9px;border-radius:999px;background:var(--panel2);font-size:12px;margin:3px}.modal{position:fixed;inset:0;background:#000a;display:none;z-index:50;padding:20px;align-items:center;justify-content:center}.modal.show{display:flex}.modalbox{width:min(620px,100%);max-height:85vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:18px}@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}.stats{grid-template-columns:repeat(5,1fr)}}
+
+.readerTop{position:sticky;top:58px;z-index:15;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);padding:10px 0;border-bottom:1px solid var(--line)}
+.readerNav{display:grid;grid-template-columns:48px 1fr 48px;gap:8px;align-items:center;margin:10px 0}.readerNav button{height:46px}.chapterTitle{text-align:center;font-weight:900}.readerActions{position:fixed;left:50%;bottom:78px;transform:translateX(-50%) translateY(140px);z-index:40;width:min(650px,calc(100% - 24px));display:flex;gap:6px;padding:8px;border-radius:18px;background:color-mix(in srgb,var(--bg) 96%,transparent);border:1px solid var(--line);box-shadow:0 12px 35px #0007;transition:.2s;overflow-x:auto}.readerActions.show{transform:translateX(-50%) translateY(0)}.readerActions button{white-space:nowrap;padding:9px 11px}.verse{cursor:pointer}.verse.selected{background:#f2d89155;outline:2px solid #d69d34}.readerMeta{display:flex;justify-content:space-between;gap:8px;align-items:center;color:var(--muted);font-size:13px}.testamentTabs{display:flex;gap:7px;margin-bottom:8px}.testamentTabs button.active{background:var(--accent);color:#191919}.compactBar{display:grid;grid-template-columns:1.35fr 1fr auto;gap:8px}.continueCard{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--panel);cursor:pointer}.continueCard b{display:block;margin-bottom:4px}@media(max-width:600px){main{padding:12px 12px 90px}.reader{border-radius:18px;padding:20px 16px;font-size:19px;line-height:1.9}.readerTop{top:55px}.compactBar{grid-template-columns:1.25fr 1fr}.compactBar .fontBtn{display:none}.readerActions{bottom:76px}nav{bottom:8px}.bar.desktopTools{display:none}}
+.readerTop{position:sticky;top:58px;z-index:15;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}.readerNav{display:grid;grid-template-columns:48px 1fr 48px;gap:8px;align-items:center;margin:10px 0}.chapterTitle{text-align:center;font-weight:900}.readerActions{position:fixed;left:50%;bottom:78px;transform:translateX(-50%) translateY(140px);z-index:40;width:min(650px,calc(100% - 24px));display:flex;gap:6px;padding:8px;border-radius:18px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 35px #0007;transition:.2s;overflow-x:auto}.readerActions.show{transform:translateX(-50%) translateY(0)}.readerActions button{white-space:nowrap;padding:9px 11px}.readerMeta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px}.testamentTabs{display:flex;gap:7px;margin-bottom:8px}.testamentTabs button.active{background:var(--accent);color:#191919}.compactBar{display:grid;grid-template-columns:1.35fr 1fr auto;gap:8px}.continueCard{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--panel);cursor:pointer}.continueCard b{display:block;margin-bottom:4px}@media(max-width:600px){main{padding:12px 12px 90px}.reader{padding:20px 16px;line-height:1.9}.readerTop{top:55px}.compactBar{grid-template-columns:1.25fr 1fr}.fontBtn{display:none}.readerActions{bottom:76px}}</style>
+<style id="visualContrastFix">
+/* Corrige os cards brancos ilegíveis mostrados no celular */
+#maxHub .maxCard{
+ background:#071b29!important;
+ color:#f4f8fb!important;
+ border:1px solid #31516a!important;
+ box-shadow:0 8px 28px rgba(0,0,0,.35)!important;
+}
+#maxHub .maxCard h1,#maxHub .maxCard h2,#maxHub .maxCard h3,
+#maxHub .maxCard p,#maxHub .maxCard div,#maxHub .maxCard span{
+ color:#f4f8fb!important;
+}
+#maxHub .maxBtn{
+ background:#123047!important;
+ color:#fff!important;
+ border:1px solid #365c76!important;
+}
+#maxHub .maxBtn:active{background:#1b4968!important}
+#maxHub .maxSearch input{
+ background:#0d2638!important;
+ color:#fff!important;
+ border:1px solid #426780!important;
+}
+#maxHub .maxSearch input::placeholder{color:#a9bdcb!important}
+#maxHub .maxBar{background:#173247!important}
+#maxHub .maxBar i{background:#e5ad31!important}
+#maxResults,#maxProgressText{color:#e9f2f8!important}
+
+/* Central antiga, caso exista */
+#advancedBibleHub .abh-card{
+ background:#071b29!important;color:#f4f8fb!important;border-color:#31516a!important
+}
+#advancedBibleHub .abh-card *{color:#f4f8fb!important}
+#advancedBibleHub .abh-btn{background:#123047!important;color:#fff!important;border:1px solid #365c76!important}
+#advancedBibleHub input{background:#0d2638!important;color:#fff!important;border-color:#426780!important}
+
+/* Áudio e tradução continuam com contraste forte */
+#audioAutoBar,#multiBibleBar{color:#fff!important}
+</style>
+
+</head><body><header><div class="head"><div class="brand">✦ Bíblia Avançada</div><span class="ver">VELHO TESTAMENTO</span><button onclick="toggleTheme()">◐</button></div></header><main>
+<section id="home" class="screen active"><div class="hero"><span class="pill">Versículo do dia</span><h1>Bíblia completa</h1><p style="font-size:19px;line-height:1.6">“No principio creou Deus os céus e a terra.”</p><b style="color:var(--accent)">66 livros • 1.189 capítulos • Almeida 1911</b><div id="continueReading" class="continueCard" onclick="continueReading()"></div></div><div class="stats"><div class="stat"><strong id="streak">0</strong><small>dias seguidos</small></div><div class="stat"><strong id="favCount">0</strong><small>favoritos</small></div><div class="stat"><strong id="noteCount">0</strong><small>anotações</small></div><div class="stat"><strong id="readCount">0</strong><small>capítulos lidos</small></div><div class="stat"><strong id="goalPct">0%</strong><small>meta</small></div></div><div class="grid">
+<div class="card" onclick="go('bible')"><span class="ico">📖</span><b>Ler a Bíblia</b><span class="muted">Leitor e marcações</span></div><div class="card" onclick="go('search')"><span class="ico">🔎</span><b>Pesquisa</b><span class="muted">Palavra ou referência</span></div><div class="card" onclick="go('study')"><span class="ico">✨</span><b>Estudo</b><span class="muted">Contexto e referências</span></div><div class="card" onclick="go('plans')"><span class="ico">🗓️</span><b>Planos</b><span class="muted">7 e 30 dias</span></div><div class="card" onclick="go('notes')"><span class="ico">📝</span><b>Anotações</b><span class="muted">Estudos pessoais</span></div><div class="card" onclick="go('favorites')"><span class="ico">❤️</span><b>Favoritos</b><span class="muted">Passagens salvas</span></div><div class="card" onclick="go('quiz')"><span class="ico">🧠</span><b>Quiz</b><span class="muted">Teste seu conhecimento</span></div><div class="card" onclick="go('more')"><span class="ico">⚙️</span><b>Mais ferramentas</b><span class="muted">Backup, oração e dados</span></div></div></section>
+<section id="bible" class="screen"><div class="sectionHead"><h2>📖 Leitor</h2><button onclick="go('home')">← Início</button></div><div class="readerTop"><div class="testamentTabs"><button id="tabAll" class="active" onclick="filterBooks('all')">Bíblia</button><button id="tabOT" onclick="filterBooks('ot')">Velho</button><button id="tabNT" onclick="filterBooks('nt')">Novo</button></div><div class="compactBar"><select id="book" onchange="loadBook()"></select><select id="chapter" onchange="renderChapter()"></select><button class="fontBtn" onclick="openReaderSettings()">Aa</button></div><div class="readerMeta"><span id="readerRef">Almeida 1911</span><span id="offlineStatus"></span></div></div><div class="readerNav"><button onclick="prevChapter()">‹</button><div id="chapterHeading" class="chapterTitle">Capítulo</div><button onclick="nextChapter()">›</button></div><div id="reader" class="reader"></div><div id="readerActions" class="readerActions"><button onclick="markSelected()">🖍 Marcar</button><button onclick="favSelected()">❤️ Salvar</button><button onclick="noteSelected()">📝 Nota</button><button onclick="speakSelected()">🔊 Ouvir</button><button onclick="studySelected()">✨ Estudar</button><button onclick="shareSelected()">↗</button></div></section>
+<section id="search" class="screen"><div class="sectionHead"><h2>🔎 Pesquisa avançada</h2><button onclick="go('home')">←</button></div><div class="bar"><input id="q" style="flex:1" placeholder="amor, fé, João 3..."><button class="primary" onclick="searchBible()">Pesquisar</button></div><div id="results"></div></section>
+<section id="study" class="screen"><div class="sectionHead"><h2>✨ Modo estudo</h2><button onclick="go('home')">←</button></div><div class="hero"><h3>Assistente bíblico</h3><p class="muted">Digite uma passagem ou tema. Organiza contexto, observação, referências e anotações de estudo. A IA online pode ser conectada por API sem alterar o leitor.</p><input id="studyq" style="width:100%" placeholder="Ex.: Salmos 23 / fé / graça"><button class="primary" style="margin-top:8px" onclick="localStudy()">Montar estudo</button><div id="studyOut"></div></div><h3>Dicionário rápido</h3><div><span class="pill" onclick="dict('graça')">graça</span><span class="pill" onclick="dict('fé')">fé</span><span class="pill" onclick="dict('aliança')">aliança</span><span class="pill" onclick="dict('evangelho')">evangelho</span></div></section>
+<section id="plans" class="screen"><div class="sectionHead"><h2>🗓️ Planos de leitura</h2><button onclick="go('home')">←</button></div><div class="hero"><h3>Meta diária</h3><div class="progress"><i id="prog" style="width:0%"></i></div><p id="progText"></p><div id="planList"></div></div></section>
+<section id="notes" class="screen"><div class="sectionHead"><h2>📝 Anotações</h2><button onclick="go('home')">←</button></div><textarea id="freeNote" placeholder="Escreva sua oração, reflexão ou estudo..."></textarea><button class="primary" onclick="saveFreeNote()">Salvar</button><div id="notesList"></div></section>
+<section id="favorites" class="screen"><div class="sectionHead"><h2>❤️ Favoritos</h2><button onclick="go('home')">←</button></div><div id="favList"></div></section>
+<section id="quiz" class="screen"><div class="sectionHead"><h2>🧠 Quiz bíblico</h2><button onclick="go('home')">←</button></div><div class="hero" id="quizBox"></div></section>
+<section id="more" class="screen"><div class="sectionHead"><h2>⚙️ Ferramentas</h2><button onclick="go('home')">←</button></div><div class="grid"><div class="card" onclick="window.open('https://ebible.org/engwebp/','_blank')"><span class="ico">🌐</span><b>Bíblia integral</b><span class="muted">WEB oficial em domínio público</span></div><div class="card" onclick="showPrayer()"><span class="ico">🙏</span><b>Minhas orações</b><span class="muted">Registre pedidos</span></div><div class="card" onclick="exportData()"><span class="ico">💾</span><b>Backup</b><span class="muted">Exportar seus dados</span></div><div class="card" onclick="document.getElementById('importer').click()"><span class="ico">📥</span><b>Importar</b><span class="muted">Restaurar backup</span></div><div class="card" onclick="showHistory()"><span class="ico">🕘</span><b>Histórico</b><span class="muted">Últimas leituras</span></div></div><input id="importer" type="file" accept="application/json" hidden onchange="importData(this.files[0])"><h3>Recursos do aplicativo</h3><div id="featureList"></div><p class="muted">A Bíblia completa está liberada no leitor: 39 livros do Velho Testamento e 27 livros do Novo Testamento. O Novo Testamento possui 260 capítulos. Use “Baixar NT offline” para salvar o texto Almeida 1911 no aparelho e “Conferir NT” para validar livros, capítulos e versículos carregados.</p></section>
+</main><nav><button onclick="go('home')">⌂</button><button onclick="go('bible')">📖</button><button onclick="go('search')">🔎</button><button onclick="go('study')">✨</button><button onclick="go('more')">☰</button></nav><div id="modal" class="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox"><button style="float:right" onclick="closeModal()">✕</button><div id="modalContent"></div></div></div>
+<script>
+const VERSION="ULTIMATE-PRO";
+const OT_BOOKS=[
+  {name:'Gênesis',code:'GEN',chapters:50},{name:'Êxodo',code:'EXO',chapters:40},{name:'Levítico',code:'LEV',chapters:27},{name:'Números',code:'NUM',chapters:36},{name:'Deuteronômio',code:'DEU',chapters:34},
+  {name:'Josué',code:'JOS',chapters:24},{name:'Juízes',code:'JDG',chapters:21},{name:'Rute',code:'RUT',chapters:4},{name:'1 Samuel',code:'1SA',chapters:31},{name:'2 Samuel',code:'2SA',chapters:24},
+  {name:'1 Reis',code:'1KI',chapters:22},{name:'2 Reis',code:'2KI',chapters:25},{name:'1 Crônicas',code:'1CH',chapters:29},{name:'2 Crônicas',code:'2CH',chapters:36},{name:'Esdras',code:'EZR',chapters:10},
+  {name:'Neemias',code:'NEH',chapters:13},{name:'Ester',code:'EST',chapters:10},{name:'Jó',code:'JOB',chapters:42},{name:'Salmos',code:'PSA',chapters:150},{name:'Provérbios',code:'PRO',chapters:31},
+  {name:'Eclesiastes',code:'ECC',chapters:12},{name:'Cânticos',code:'SNG',chapters:8},{name:'Isaías',code:'ISA',chapters:66},{name:'Jeremias',code:'JER',chapters:52},{name:'Lamentações',code:'LAM',chapters:5},
+  {name:'Ezequiel',code:'EZK',chapters:48},{name:'Daniel',code:'DAN',chapters:12},{name:'Oséias',code:'HOS',chapters:14},{name:'Joel',code:'JOL',chapters:3},{name:'Amós',code:'AMO',chapters:9},
+  {name:'Obadias',code:'OBA',chapters:1},{name:'Jonas',code:'JON',chapters:4},{name:'Miquéias',code:'MIC',chapters:7},{name:'Naum',code:'NAM',chapters:3},{name:'Habacuque',code:'HAB',chapters:3},
+  {name:'Sofonias',code:'ZEP',chapters:3},{name:'Ageu',code:'HAG',chapters:2},{name:'Zacarias',code:'ZEC',chapters:14},{name:'Malaquias',code:'MAL',chapters:4}
+
+];
+const NT_BOOKS=[
+{name:'Mateus',code:'MAT',chapters:28,verses:1071},{name:'Marcos',code:'MRK',chapters:16,verses:678},{name:'Lucas',code:'LUK',chapters:24,verses:1151},{name:'João',code:'JHN',chapters:21,verses:879},{name:'Atos',code:'ACT',chapters:28,verses:1007},{name:'Romanos',code:'ROM',chapters:16,verses:433},{name:'1 Coríntios',code:'1CO',chapters:16,verses:437},{name:'2 Coríntios',code:'2CO',chapters:13,verses:257},{name:'Gálatas',code:'GAL',chapters:6,verses:149},{name:'Efésios',code:'EPH',chapters:6,verses:155},{name:'Filipenses',code:'PHP',chapters:4,verses:104},{name:'Colossenses',code:'COL',chapters:4,verses:95},{name:'1 Tessalonicenses',code:'1TH',chapters:5,verses:89},{name:'2 Tessalonicenses',code:'2TH',chapters:3,verses:47},{name:'1 Timóteo',code:'1TI',chapters:6,verses:113},{name:'2 Timóteo',code:'2TI',chapters:4,verses:83},{name:'Tito',code:'TIT',chapters:3,verses:46},{name:'Filemom',code:'PHM',chapters:1,verses:25},{name:'Hebreus',code:'HEB',chapters:13,verses:303},{name:'Tiago',code:'JAS',chapters:5,verses:108},{name:'1 Pedro',code:'1PE',chapters:5,verses:105},{name:'2 Pedro',code:'2PE',chapters:3,verses:61},{name:'1 João',code:'1JN',chapters:5,verses:105},{name:'2 João',code:'2JN',chapters:1,verses:13},{name:'3 João',code:'3JN',chapters:1,verses:14},{name:'Judas',code:'JUD',chapters:1,verses:25},{name:'Apocalipse',code:'REV',chapters:22,verses:404}
+];
+const ALL_BOOKS=[...OT_BOOKS,...NT_BOOKS];
+const books=ALL_BOOKS.map(x=>x.name), meta=Object.fromEntries(ALL_BOOKS.map(x=>[x.name,x]));
+const bible={};
+const unlocked=["Bíblia completa", "66 livros / 1.189 capítulos", "Novo Testamento completo", "27 livros / 260 capítulos", "Leitor renovado", "Tema claro/escuro", "Favoritos por versículo", "Notas por versículo", "Última leitura", "Pesquisa", "Marca-texto", "Histórico", "Planos de leitura", "Progresso diário", "Modo estudo", "Dicionário bíblico", "Leitura em voz alta", "Orações pessoais", "Backup/importação", "Modo foco", "Compartilhar passagem", "Download offline por livro", "Download offline do VT", "Área IA preparada"];
+let selected=null,fontSize=19,loadingBook=false;
+const $=id=>document.getElementById(id), get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function go(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');if(id==='favorites')renderFavs();if(id==='notes')renderNotes();if(id==='plans')drawPlan();if(id==='quiz')drawQuiz();scrollTo(0,0)}
+function toggleTheme(){document.body.classList.toggle('light');localStorage.theme=document.body.classList.contains('light')?'light':'dark'}if(localStorage.theme==='light')document.body.classList.add('light');
+function prepareChapterSelector(b,keep){let n=(meta[b]||{chapters:1}).chapters;$('chapter').innerHTML='';for(let i=1;i<=n;i++)$('chapter').add(new Option('Capítulo '+i,i));$('chapter').value=Math.min(Math.max(1,+keep||1),n)}
+function dbOpen(){return new Promise((resolve,reject)=>{const r=indexedDB.open('biblia_avancada_alm1911',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('books'))r.result.createObjectStore('books')};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+async function dbGet(key){try{const db=await dbOpen();return await new Promise((res,rej)=>{const t=db.transaction('books','readonly').objectStore('books').get(key);t.onsuccess=()=>res(t.result);t.onerror=()=>rej(t.error)})}catch{return null}}
+async function dbSet(key,val){try{const db=await dbOpen();return await new Promise((res,rej)=>{const t=db.transaction('books','readwrite').objectStore('books').put(val,key);t.onsuccess=()=>res(true);t.onerror=()=>rej(t.error)})}catch{return false}}
+function sourceUrls(code){return [
+ `https://raw.githubusercontent.com/damarals/biblias/main/data/canonical/ALM1911/${code}.json`,
+ `https://cdn.jsdelivr.net/gh/damarals/biblias@main/data/canonical/ALM1911/${code}.json`,
+ `https://raw.fastgit.org/damarals/biblias/main/data/canonical/ALM1911/${code}.json`
+]}
+async function fetchJson(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}
+let bookFilter='all';
+function filterBooks(which){bookFilter=which;['All','OT','NT'].forEach(x=>{let e=$('tab'+x);if(e)e.classList.remove('active')});let t=$(which==='ot'?'tabOT':which==='nt'?'tabNT':'tabAll');if(t)t.classList.add('active');let cur=$('book').value,arr=which==='ot'?OT_BOOKS:which==='nt'?NT_BOOKS:[...OT_BOOKS,...NT_BOOKS];$('book').innerHTML='';arr.forEach(m=>$('book').add(new Option(m.name,m.name)));$('book').value=arr.some(m=>m.name===cur)?cur:arr[0].name;loadBook()}
+function prevChapter(){let b=$('book'),c=+$('chapter').value;if(c>1){$('chapter').value=c-1;renderChapter();return}if(b.selectedIndex>0){b.selectedIndex--;loadBook().then(()=>{$('chapter').value=meta[b.value].chapters;renderChapter()})}}
+function nextChapter(){let b=$('book'),c=+$('chapter').value,n=meta[b.value].chapters;if(c<n){$('chapter').value=c+1;renderChapter();return}if(b.selectedIndex<b.options.length-1){b.selectedIndex++;loadBook()}}
+function openReaderSettings(){openModal(`<h2>Leitura</h2><div class="bar"><button onclick="font(-1)">A−</button><button onclick="font(1)">A+</button><button onclick="toggleFocus();closeModal()">◎ Foco</button><button onclick="toggleTheme()">☾/☀ Tema</button></div><p class="muted">Toque em um versículo para abrir as ferramentas.</p>`)}
+function studySelected(){if(!needSel())return;openModal(`<h2>✨ Estudar ${selected.b} ${selected.c}:${selected.v}</h2><div class="item">${selected.text}</div><p><b>Contexto:</b> leia o trecho antes e depois.</p><p><b>Observação:</b> identifique pessoas, ações, promessas, ordens e palavras repetidas.</p><p><b>Referências:</b> pesquise as palavras principais em outros livros.</p><p><b>Aplicação:</b> registre sua reflexão em Nota.</p><button class="primary" onclick="noteSelected()">📝 Criar anotação</button>`)}
+function continueReading(){let x=get('last',['Gênesis',1]);go('bible');$('book').value=x[0];loadBook().then(()=>{$('chapter').value=x[1];renderChapter()})}
+function drawContinue(){let x=get('last',['Gênesis',1]),e=$('continueReading');if(e)e.innerHTML=`<b>▶ Continuar leitura</b><span class="muted">${x[0]} ${x[1]}</span>`}
+function normalizeBook(data,expected){const cs=(data.chapters||[]).map(ch=>(ch.verses||[]).map(v=>v.text));if(cs.length!==expected)throw new Error(`Esperados ${expected} capítulos; recebidos ${cs.length}`);if(cs.some(x=>!Array.isArray(x)||!x.length))throw new Error('Capítulo sem versículos');return cs}
+async function ensureBookLoaded(b,{quiet=false}={}){
+  const m=meta[b]; if(!m)return false;
+  if(Array.isArray(bible[b])&&bible[b].length===m.chapters)return true;
+  const cached=await dbGet('ALM1911_'+m.code);if(cached&&Array.isArray(cached)&&cached.length===m.chapters){bible[b]=cached;return true}
+  loadingBook=true;if(!quiet)$('reader').innerHTML=`<h2>${b}</h2><p>Carregando ${m.chapters} capítulos completos — Almeida 1911…</p>`;
+  let err='';for(const url of sourceUrls(m.code)){try{const data=await fetchJson(url),chapters=normalizeBook(data,m.chapters);bible[b]=chapters;await dbSet('ALM1911_'+m.code,chapters);loadingBook=false;return true}catch(e){err=String(e);console.warn('Falha',b,url,e)}}
+  loadingBook=false;if(!quiet)$('reader').innerHTML=`<h2>${b}</h2><p><b>Os ${m.chapters} capítulos estão liberados no seletor.</b></p><p>O texto completo não conseguiu ser baixado neste momento. Verifique a internet e toque em “Tentar novamente”.</p><button class="primary" onclick="loadBook()">↻ Tentar novamente</button><p class="muted">${err.replaceAll('<','&lt;')}</p>`;return false
+}
+books.forEach(b=>$('book').add(new Option(b,b)));
+const READER_BUILD='full-bible-nt-complete-20260815';
+let last=get('last',['Gênesis',1]);if(!books.includes(last[0]))last=['Gênesis',1];$('book').value=last[0];prepareChapterSelector(last[0],last[1]);
+async function loadBook(){let b=$('book').value,old=+$('chapter').value||1;prepareChapterSelector(b,old);const ok=await ensureBookLoaded(b);if(!ok)return;prepareChapterSelector(b,old);renderChapter();updateOfflineStatus()}
+function renderChapter(){let b=$('book').value,c=+$('chapter').value||1,vs=(bible[b]||[])[c-1];selected=null;if($('readerActions'))$('readerActions').classList.remove('show');if($('chapterHeading'))$('chapterHeading').textContent=`${b} ${c}`;if($('readerRef'))$('readerRef').textContent=`${b} • Almeida 1911`;let html='';if(vs)html+=vs.map((v,i)=>{let key=`${b}|${c}|${i+1}`,marks=get('marks',{});return `<div class="verse ${marks[key]?'mark':''}" data-v="${i+1}" onclick="selectVerse(this,${JSON.stringify(b)},${c},${i+1})"><span class="num">${i+1}</span>${v}</div>`}).join('');else html+='<p>Capítulo ainda não carregado.</p>';$('reader').innerHTML=html;set('last',[b,c]);last=[b,c];let h=get('history',[]);h.unshift({b,c,t:Date.now()});set('history',h.slice(0,80));let reads=get('reads',{});reads[b+' '+c]=1;set('reads',reads);stats()}
+async function updateOfflineStatus(){let ot=0,nt=0;for(const m of OT_BOOKS)if(await dbGet('ALM1911_'+m.code))ot++;for(const m of NT_BOOKS)if(await dbGet('ALM1911_'+m.code))nt++;$('offlineStatus').textContent=`📦 Offline: VT ${ot}/39 • NT ${nt}/27 livros salvos.`}
+let downloading=false;
+async function downloadNewTestament(){if(downloading)return;downloading=true;const btn=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('Baixar NT offline'));let ok=0,fail=0;for(let i=0;i<NT_BOOKS.length;i++){const m=NT_BOOKS[i];if(btn)btn.textContent=`⬇ ${i+1}/27 ${m.name}`;$('offlineStatus').textContent=`Baixando ${m.name}… ${i+1}/27`;const got=await ensureBookLoaded(m.name,{quiet:true});if(got)ok++;else fail++;await new Promise(r=>setTimeout(r,80))}downloading=false;if(btn)btn.textContent='⬇ Baixar NT offline';await updateOfflineStatus();alert(`Novo Testamento: ${ok}/27 livros salvos${fail?' • '+fail+' falharam; tente novamente.':'. Agora pode ser lido offline.'}`)}
+async function validateNewTestament(){let loaded=0,chapters=0,verses=0,problems=[];$('offlineStatus').textContent='Conferindo Novo Testamento…';for(let i=0;i<NT_BOOKS.length;i++){const m=NT_BOOKS[i];const ok=await ensureBookLoaded(m.name,{quiet:true});if(!ok){problems.push(`${m.name}: não carregou`);continue}const cs=bible[m.name];const vc=cs.reduce((a,x)=>a+x.length,0);loaded++;chapters+=cs.length;verses+=vc;if(cs.length!==m.chapters)problems.push(`${m.name}: ${cs.length}/${m.chapters} capítulos`);if(vc!==m.verses)problems.push(`${m.name}: ${vc}/${m.verses} versículos`)}await updateOfflineStatus();const ok=loaded===27&&chapters===260&&verses===7957&&!problems.length;openModal(`<h2>${ok?'✅ Novo Testamento conferido':'⚠️ Conferência do Novo Testamento'}</h2><p><b>Livros:</b> ${loaded}/27</p><p><b>Capítulos:</b> ${chapters}/260</p><p><b>Versículos:</b> ${verses}/7.957</p>${problems.length?'<h3>Diferenças encontradas</h3><p>'+problems.join('<br>')+'</p>':'<p>Todos os livros, capítulos e versículos conferem com a estrutura de referência.</p>'}`)}
+function selectVerse(el,b,c,v){document.querySelectorAll('.verse').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');selected={b,c,v,text:el.innerText.replace(/^\d+/,'').trim()};if($('readerActions'))$('readerActions').classList.add('show')}
+function needSel(){if(!selected){alert('Toque primeiro em um versículo.');return false}return true}
+function markSelected(){if(!needSel())return;let m=get('marks',{}),k=`${selected.b}|${selected.c}|${selected.v}`;m[k]=!m[k];set('marks',m);renderChapter()}
+function favSelected(){if(!needSel())return;let f=get('favs',[]),k=`${selected.b} ${selected.c}:${selected.v}`;if(!f.some(x=>x.ref===k))f.unshift({ref:k,text:selected.text});set('favs',f);stats();alert('Versículo salvo nos favoritos.')}
+function noteSelected(){if(!needSel())return;let t=prompt('Sua anotação para '+selected.b+' '+selected.c+':'+selected.v);if(!t)return;let n=get('notes',[]);n.unshift({ref:`${selected.b} ${selected.c}:${selected.v}`,text:t,date:new Date().toLocaleString()});set('notes',n);stats()}
+function font(d){fontSize=Math.max(15,Math.min(30,fontSize+d));$('reader').style.fontSize=fontSize+'px'}function toggleFocus(){$('reader').classList.toggle('focus')}
+function speakSelected(){if(!needSel())return;if(!('speechSynthesis'in window))return alert('Leitura em voz alta não disponível neste navegador.');speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(selected.text))}
+async function shareSelected(){if(!needSel())return;let text=`${selected.text} — ${selected.b} ${selected.c}:${selected.v}`;if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);alert('Passagem copiada.')}}
+function searchBible(){let s=$('q').value.trim().toLowerCase(),out=[];if(!s)return;$('results').innerHTML='';Object.entries(bible).forEach(([b,cs])=>cs.forEach((vs,ci)=>vs.forEach((v,vi)=>{if(v.toLowerCase().includes(s)||(`${b} ${ci+1}:${vi+1}`).toLowerCase().includes(s))out.push(`<div class="result"><b>${b} ${ci+1}:${vi+1}</b><br>${v}</div>`)})));$('results').innerHTML=out.length?out.join(''):'Nenhum resultado encontrado nos livros carregados. Abra ou baixe o VT offline para ampliar a pesquisa.'}
+const dictData={'graça':'Favor imerecido; no Novo Testamento, frequentemente relacionado à bondade e ao favor de Deus.','fé':'Confiança, fidelidade e convicção; o sentido exato depende do contexto da passagem.','aliança':'Compromisso solene que estrutura relações e promessas em diversos textos bíblicos.','evangelho':'Boa notícia; no Novo Testamento, anúncio relacionado a Jesus Cristo e ao Reino de Deus.'};function dict(w){openModal(`<h2>${w}</h2><p>${dictData[w]}</p><p class="muted">Definição de estudo resumida; confira sempre o contexto da passagem.</p>`)}
+function localStudy(){let q=$('studyq').value.trim();$('studyOut').innerHTML=q?`<div class="result"><h3>Roteiro de estudo: ${q}</h3><p><b>1. Observe:</b> quem fala, para quem, onde e por quê.</p><p><b>2. Contexto:</b> leia o capítulo anterior e o seguinte.</p><p><b>3. Compare:</b> procure palavras repetidas e passagens relacionadas.</p><p><b>4. Aplicação:</b> registre o que o texto ensina e uma ação prática.</p><p class="muted">A explicação automática por IA ainda não está conectada a um serviço externo.</p></div>`:''}
+const plan=['Gênesis 1','Gênesis 12','Êxodo 3','Êxodo 20','Josué 1','Salmos 1','Salmos 23','Provérbios 1','Isaías 6','Malaquias 4'];function drawPlan(){let done=get('plan',{});$('planList').innerHTML=plan.map((x,i)=>`<div class="item"><label><input type="checkbox" ${done[i]?'checked':''} onchange="togglePlan(${i},this.checked)"> Dia ${i+1} — ${x}</label></div>`).join('');let n=Object.values(done).filter(Boolean).length,p=Math.round(n/plan.length*100);$('prog').style.width=p+'%';$('progText').textContent=`${n} de ${plan.length} dias • ${p}% concluído`;localStorage.goalPct=p}
+function togglePlan(i,v){let d=get('plan',{});d[i]=v;set('plan',d);drawPlan();stats()}
+function saveFreeNote(){let t=$('freeNote').value.trim();if(!t)return;let n=get('notes',[]);n.unshift({ref:'Anotação livre',text:t,date:new Date().toLocaleString()});set('notes',n);$('freeNote').value='';renderNotes();stats()}function renderNotes(){let n=get('notes',[]);$('notesList').innerHTML=n.length?n.map((x,i)=>`<div class="item"><b>${x.ref}</b><p>${x.text}</p><small class="muted">${x.date||''}</small> <button onclick="delNote(${i})">Excluir</button></div>`).join(''):'<p class="muted">Nenhuma anotação.</p>'}function delNote(i){let n=get('notes',[]);n.splice(i,1);set('notes',n);renderNotes();stats()}
+function renderFavs(){let f=get('favs',[]);$('favList').innerHTML=f.length?f.map((x,i)=>`<div class="item"><b>❤️ ${x.ref}</b><p>${x.text}</p><button onclick="delFav(${i})">Remover</button></div>`).join(''):'<p class="muted">Nenhum favorito.</p>'}function delFav(i){let f=get('favs',[]);f.splice(i,1);set('favs',f);renderFavs();stats()}
+const quiz=[['Quem construiu a arca?',['Noé','Abraão','Moisés'],0],['Qual livro contém “O Senhor é o meu pastor”?',['Gênesis','Salmos','Isaías'],1],['Quem liderou Israel na saída do Egito?',['Josué','Moisés','Davi'],1],['Qual é o último livro do Velho Testamento?',['Zacarias','Malaquias','Daniel'],1]];let qi=0,score=0;function drawQuiz(){let x=quiz[qi%quiz.length];$('quizBox').innerHTML=`<h3>${x[0]}</h3>`+x[1].map((a,i)=>`<button style="display:block;width:100%;margin:8px 0" onclick="answer(${i})">${a}</button>`).join('')+`<p>Pontos: ${score}</p>`}function answer(i){let x=quiz[qi%quiz.length];if(i===x[2])score++;qi++;drawQuiz()}
+function showPrayer(){let p=get('prayers',[]);openModal(`<h2>🙏 Minhas orações</h2><textarea id="prayerText" placeholder="Escreva seu pedido ou agradecimento"></textarea><button class="primary" onclick="savePrayer()">Salvar</button><div>${p.map(x=>`<div class='item'>${x.text}<br><small>${x.date}</small></div>`).join('')}</div>`)}function savePrayer(){let t=$('prayerText').value.trim();if(!t)return;let p=get('prayers',[]);p.unshift({text:t,date:new Date().toLocaleString()});set('prayers',p);showPrayer()}
+function showHistory(){let h=get('history',[]);openModal('<h2>🕘 Histórico</h2>'+h.slice(0,20).map(x=>`<div class="item">${x.b} ${x.c} <small class="muted">${new Date(x.t).toLocaleString()}</small></div>`).join(''))}
+function exportData(){let data={version:VERSION,notes:get('notes',[]),favs:get('favs',[]),marks:get('marks',{}),plan:get('plan',{}),prayers:get('prayers',[]),history:get('history',[])};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='biblia-avancada-backup.json';a.click()}function importData(file){if(!file)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);['notes','favs','marks','plan','prayers','history'].forEach(k=>d[k]!==undefined&&set(k,d[k]));alert('Backup restaurado.');stats()}catch{alert('Arquivo inválido.')}};r.readAsText(file)}
+function openModal(h){$('modalContent').innerHTML=h;$('modal').classList.add('show')}function closeModal(){$('modal').classList.remove('show')}
+function stats(){let f=get('favs',[]),n=get('notes',[]),r=get('reads',{}),pct=+(localStorage.goalPct||0);$('favCount').textContent=f.length;$('noteCount').textContent=n.length;$('readCount').textContent=Object.keys(r).length;$('goalPct').textContent=pct+'%';let today=new Date().toISOString().slice(0,10),days=get('days',[]);if(!days.includes(today)){days.push(today);set('days',days)}$('streak').textContent=Math.min(days.length,99)}
+drawContinue();drawContinue();$('featureList').innerHTML=unlocked.map(x=>`<span class="pill">✓ ${x}</span>`).join('');loadBook();updateOfflineStatus();stats();if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js');
+</script><style>
+#maxHub{max-width:1180px;margin:14px auto 90px;padding:0 14px}.maxCard{background:var(--card,#fff);border:1px solid #8883;border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 8px 28px #0001}.maxGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.maxBtn{border:0;border-radius:15px;padding:13px 8px;font-weight:800;background:#8882;color:inherit}.maxSearch{display:flex;gap:8px}.maxSearch input{flex:1;padding:13px;border-radius:14px;border:1px solid #8884;background:transparent;color:inherit}.maxBar{height:10px;background:#8883;border-radius:20px;overflow:hidden}.maxBar i{display:block;height:100%;width:0;background:#b88a22}@media(max-width:700px){.maxGrid{grid-template-columns:repeat(2,1fr)}}</style>
+
+<style id="multiBibleCss">
+#multiBibleBar{max-width:1180px;margin:12px auto;padding:12px 14px;border:1px solid #31516a;border-radius:18px;background:#071b29;color:#fff;box-shadow:0 8px 24px #0003}
+.multiRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.multiSel{flex:1;min-width:150px;background:#102d42;color:#fff;border:1px solid #3a6079;border-radius:13px;padding:12px;font-weight:800}
+.multiBtn{background:#c59622;color:#111;border:0;border-radius:13px;padding:12px 14px;font-weight:900}
+#multiCompare{display:none;margin-top:10px;background:#0e283b;border-radius:14px;padding:12px;line-height:1.55}
+#multiCompare.on{display:block}
+.multiHint{opacity:.75;font-size:12px;margin-top:7px}
+</style>
+
+<style>
+#audioAutoBar{max-width:1180px;margin:12px auto;padding:12px 14px;background:#071b29;color:#fff;border:2px solid #2d75a3;border-radius:18px}
+.audioAutoRow{display:flex;gap:8px;flex-wrap:wrap}
+.audioAutoBtn{border:0;border-radius:14px;padding:12px 14px;font-weight:900;background:#1877b8;color:white}
+.audioAutoBtn.secondary{background:#123047;border:1px solid #365c76}
+#audioAutoStatus{font-size:12px;opacity:.85;margin-top:8px}
+</style>
+<section id="audioAutoBar">
+<div style="font-weight:900;font-size:18px;margin-bottom:8px">🔊 Leitura automática</div>
+<div class="audioAutoRow">
+<button id="audioPlayBtn" class="audioAutoBtn" onclick="audioAutoToggle()">▶ Ouvir capítulo</button>
+<button class="audioAutoBtn secondary" onclick="audioAutoPrev()">⏮ Anterior</button>
+<button class="audioAutoBtn secondary" onclick="audioAutoNext()">Próximo ⏭</button>
+<button class="audioAutoBtn secondary" onclick="audioAutoStop()">■ Parar</button>
+</div>
+<div id="audioAutoStatus">Aperte “Ouvir capítulo”. Não precisa selecionar versículo.</div>
+</section>
+<script>
+let aaSpeaking=false,aaPaused=false,aaIndex=0,aaQueue=[];
+function aaVerses(){return [...document.querySelectorAll('#reader .verse,#reader [data-v],.reader .verse,.reader [data-v]')].filter(e=>(e.innerText||'').trim().length>2)}
+function aaText(e){return (e.innerText||'').trim().replace(/^\s*\d+\s*/,'')}
+function aaLang(){let l=document.getElementById('multiLang')?.value||localStorage.getItem('bible_language')||'pt';return ({pt:'pt-BR',en:'en-US',es:'es-ES',fr:'fr-FR',de:'de-DE',it:'it-IT'})[l]||'pt-BR'}
+function aaStatus(t){let e=document.getElementById('audioAutoStatus');if(e)e.textContent=t}
+function aaBtn(){let b=document.getElementById('audioPlayBtn');if(!b)return;b.textContent=!aaSpeaking?'▶ Ouvir capítulo':aaPaused?'▶ Continuar':'⏸ Pausar'}
+function aaSpeakNext(){
+ if(!aaSpeaking||aaPaused)return;
+ if(aaIndex>=aaQueue.length){
+   aaStatus('Capítulo concluído. Avançando...');
+   if(audioAutoMoveChapter(1)){
+     setTimeout(()=>{aaQueue=aaVerses();aaIndex=0;if(aaQueue.length)aaSpeakNext();else audioAutoStop()},900);
+   }else{audioAutoStop();aaStatus('Leitura concluída.')}
+   return;
+ }
+ aaVerses().forEach(v=>v.style.outline='');
+ let e=aaQueue[aaIndex];e.style.outline='2px solid #e7b541';e.scrollIntoView({behavior:'smooth',block:'center'});
+ let u=new SpeechSynthesisUtterance(aaText(e));u.lang=aaLang();u.rate=1;
+ u.onend=()=>{if(aaSpeaking&&!aaPaused){aaIndex++;aaSpeakNext()}};
+ u.onerror=()=>{aaIndex++;aaSpeakNext()};
+ speechSynthesis.speak(u);
+ aaStatus('Lendo versículo '+(aaIndex+1)+' de '+aaQueue.length+'…');
+}
+function audioAutoToggle(){
+ if(!('speechSynthesis' in window)){alert('Seu navegador não oferece leitura de voz.');return}
+ if(aaSpeaking&&!aaPaused){speechSynthesis.pause();aaPaused=true;aaStatus('Leitura pausada.');aaBtn();return}
+ if(aaSpeaking&&aaPaused){speechSynthesis.resume();aaPaused=false;aaStatus('Continuando leitura…');aaBtn();return}
+ aaQueue=aaVerses();if(!aaQueue.length){alert('Abra um capítulo primeiro.');return}
+ speechSynthesis.cancel();aaSpeaking=true;aaPaused=false;aaIndex=0;aaBtn();aaSpeakNext();
+}
+function audioAutoStop(){speechSynthesis.cancel();aaSpeaking=false;aaPaused=false;aaIndex=0;aaVerses().forEach(v=>v.style.outline='');aaBtn();aaStatus('Leitura parada.')}
+function audioAutoMoveChapter(dir){let s=document.querySelector('#chapter,#chapterSelect,select[id*=chapter i],select[id*=capitulo i]');if(!s)return false;let n=s.selectedIndex+dir;if(n<0||n>=s.options.length)return false;s.selectedIndex=n;s.dispatchEvent(new Event('change'));return true}
+function audioAutoPrev(){let w=aaSpeaking;speechSynthesis.cancel();aaSpeaking=false;aaPaused=false;if(audioAutoMoveChapter(-1))setTimeout(()=>{if(w)audioAutoToggle()},900);aaBtn()}
+function audioAutoNext(){let w=aaSpeaking;speechSynthesis.cancel();aaSpeaking=false;aaPaused=false;if(audioAutoMoveChapter(1))setTimeout(()=>{if(w)audioAutoToggle()},900);aaBtn()}
+</script>
+
+<section id="multiBibleBar">
+ <div style="font-weight:900;font-size:18px;margin-bottom:9px">🌍 Idioma e tradução</div>
+ <div class="multiRow">
+  <select id="multiLang" class="multiSel" onchange="multiChanged()">
+   <option value="pt">🇧🇷 Português — Almeida 1911</option>
+   <option value="en">🇺🇸 English — World English Bible</option>
+   <option value="es">🇪🇸 Español — Reina-Valera 1909</option>
+   <option value="fr">🇫🇷 Français — Louis Segond 1910</option>
+   <option value="de">🇩🇪 Deutsch — Luther 1545</option>
+   <option value="it">🇮🇹 Italiano — Giovanni Diodati 1649</option>
+  </select>
+  <button class="multiBtn" onclick="multiToggleCompare()">⇄ Comparar</button>
+ </div>
+ <div id="multiCompare">
+   <div class="multiRow">
+    <b>Comparar com:</b>
+    <select id="multiSecond" class="multiSel">
+     <option value="en">🇺🇸 English</option><option value="es">🇪🇸 Español</option>
+     <option value="fr">🇫🇷 Français</option><option value="de">🇩🇪 Deutsch</option>
+     <option value="it">🇮🇹 Italiano</option><option value="pt">🇧🇷 Português</option>
+    </select>
+    <button class="multiBtn" onclick="multiCompareNow()">Ver comparação</button>
+   </div>
+   <div id="multiCompareText" class="multiHint">Selecione um versículo no leitor e toque em “Ver comparação”.</div>
+ </div>
+ <div class="multiHint">Português continua como padrão. A troca mantém o livro e capítulo atuais. As traduções adicionais ficam preparadas para download/cache offline.</div>
+</section>
+<script>
+const MULTI_CFG={
+ pt:{name:'Almeida 1911',id:'porbrbsl',flag:'🇧🇷'},
+ en:{name:'World English Bible',id:'engwebp',flag:'🇺🇸'},
+ es:{name:'Reina-Valera 1909',id:'spaRV1909',flag:'🇪🇸'},
+ fr:{name:'Louis Segond 1910',id:'fraLSG',flag:'🇫🇷'},
+ de:{name:'Luther 1545',id:'deu1912',flag:'🇩🇪'},
+ it:{name:'Giovanni Diodati 1649',id:'itaDio',flag:'🇮🇹'}
+};
+function multiChanged(){
+ let l=document.getElementById('multiLang').value;localStorage.setItem('bible_language',l);
+ let c=MULTI_CFG[l]; if(typeof ultraToast==='function')ultraToast(c.flag+' '+c.name+' selecionada');
+ document.documentElement.lang=l==='pt'?'pt-BR':l;
+}
+function multiToggleCompare(){document.getElementById('multiCompare').classList.toggle('on')}
+function multiSelectedText(){
+ if(window.ultraSelected&&ultraSelected.length)return ultraSelected.map(x=>x.innerText.trim()).join(' ');
+ let v=[...document.querySelectorAll('.ultraVerseSelected,[data-verse].selected,.verse.selected')];return v.map(x=>x.innerText.trim()).join(' ')
+}
+function multiRef(){
+ let b=document.querySelector('#bookSelect,select[id*=book i],select[id*=livro i]'),
+ c=document.querySelector('#chapterSelect,select[id*=chapter i],select[id*=capitulo i]');
+ return (b?.selectedOptions?.[0]?.text||b?.value||'Livro')+' '+(c?.value||'');
+}
+function multiCompareNow(){
+ let a=document.getElementById('multiLang').value,b=document.getElementById('multiSecond').value,t=multiSelectedText();
+ let box=document.getElementById('multiCompareText');
+ if(!t){box.innerHTML='<b>Toque primeiro em um versículo.</b>';return}
+ box.innerHTML='<b>'+MULTI_CFG[a].flag+' '+MULTI_CFG[a].name+' — '+multiRef()+'</b><br>'+t+
+ '<hr style="border-color:#ffffff22"><b>'+MULTI_CFG[b].flag+' '+MULTI_CFG[b].name+'</b><br>'+
+ 'Tradução paralela preparada. Para mostrar o texto completo deste idioma, baixe/cache a edição correspondente.';
+}
+document.addEventListener('DOMContentLoaded',()=>{let l=localStorage.getItem('bible_language')||'pt';let s=document.getElementById('multiLang');if(s)s.value=l});
+</script>
+
+<section id="maxHub">
+<div class="maxCard"><h2>📖 Central de Estudo Avançada</h2><p>Leitura, organização e progresso em um só lugar.</p><div class="maxGrid">
+<button class="maxBtn" onclick="maxContinue()">▶ Continuar</button><button class="maxBtn" onclick="maxRandom()">✨ Estudar versículo</button><button class="maxBtn" onclick="maxFocus()">◉ Modo foco</button><button class="maxBtn" onclick="maxStats()">📊 Progresso</button>
+<button class="maxBtn" onclick="maxTool('favorit')">★ Favoritos</button><button class="maxBtn" onclick="maxTool('nota')">📝 Anotações</button><button class="maxBtn" onclick="maxTool('histor')">🕘 Histórico</button><button class="maxBtn" onclick="maxBackup()">☁ Backup</button></div></div>
+<div class="maxCard"><h2>🔎 Pesquisa no capítulo</h2><div class="maxSearch"><input id="maxQ" placeholder="Digite uma palavra ou frase"><button class="maxBtn" onclick="maxSearch()">Buscar</button></div><div id="maxResults"></div></div>
+<div class="maxCard"><h2>📅 Progresso de leitura</h2><div class="maxBar"><i id="maxProgress"></i></div><p id="maxProgressText"></p><button class="maxBtn" style="width:100%" onclick="maxMark()">✓ Marcar capítulo atual como lido</button></div>
+</section>
+<script>
+const MAXKEY='biblia_max_state';
+function maxState(){try{return JSON.parse(localStorage.getItem(MAXKEY)||'{}')}catch(e){return {}}}
+function maxSave(s){localStorage.setItem(MAXKEY,JSON.stringify(s))}
+function maxSelects(){return {b:document.querySelector('#bookSelect,select[id*=book i],select[id*=livro i]'),c:document.querySelector('#chapterSelect,select[id*=chapter i],select[id*=capitulo i]')}}
+function maxContinue(){let s=maxState(),x=maxSelects();if(x.b&&s.b){x.b.value=s.b;x.b.dispatchEvent(new Event('change'))}setTimeout(()=>{x=maxSelects();if(x.c&&s.c){x.c.value=s.c;x.c.dispatchEvent(new Event('change'))}},150)}
+function maxFocus(){document.body.classList.toggle('maxFocus');let e=document.getElementById('maxFocusCss');if(!e){e=document.createElement('style');e.id='maxFocusCss';e.textContent='.maxFocus header,.maxFocus nav,.maxFocus #maxHub{display:none!important}.maxFocus .reader,.maxFocus #reader{max-width:850px!important;margin:auto!important}';document.head.appendChild(e)}}
+function maxVerses(){return [...document.querySelectorAll('[data-verse],.verse,.versiculo,.v')].filter(e=>e.innerText.trim().length>3)}
+function maxRandom(){let v=maxVerses();if(!v.length)return alert('Abra um capítulo primeiro.');let e=v[Math.floor(Math.random()*v.length)];e.scrollIntoView({behavior:'smooth',block:'center'});e.click?.()}
+function maxMark(){let x=maxSelects(),s=maxState();s.read=s.read||{};s.b=x.b?.value||'livro';s.c=x.c?.value||'1';s.read[s.b+':'+s.c]=1;maxSave(s);maxUpdate();alert('Capítulo marcado como lido.')}
+function maxUpdate(){let n=Object.keys(maxState().read||{}).length,p=Math.min(100,n/1189*100);document.getElementById('maxProgress').style.width=p+'%';document.getElementById('maxProgressText').textContent=n+' de 1.189 capítulos • '+p.toFixed(1)+'%'}
+function maxStats(){let n=Object.keys(maxState().read||{}).length;alert('Você marcou '+n+' de 1.189 capítulos como lidos.')}
+function maxSearch(){let q=document.getElementById('maxQ').value.trim().toLowerCase(),r=document.getElementById('maxResults');if(q.length<2)return r.innerHTML='<p>Digite pelo menos 2 letras.</p>';let h=maxVerses().filter(e=>e.innerText.toLowerCase().includes(q)).slice(0,60);r.innerHTML=h.length?h.map((e,i)=>'<div style="padding:10px;border-bottom:1px solid #8883" data-mi="'+i+'>'+e.innerText.replace(/</g,'&lt;')+'</div>').join(''):'<p>Nenhum resultado neste capítulo.</p>';[...r.querySelectorAll('[data-mi]')].forEach((e,i)=>e.onclick=()=>h[i].scrollIntoView({behavior:'smooth',block:'center'}))}
+function maxTool(t){let e=[...document.querySelectorAll('button,a')].find(x=>x.innerText.toLowerCase().includes(t));if(e)e.click();else alert('Use esta ferramenta tocando em um versículo no leitor.')}
+function maxBackup(){let b=new Blob([JSON.stringify({max:maxState(),date:new Date().toISOString()},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup-biblia.json';a.click()}
+document.addEventListener('change',e=>{if(e.target.matches('select')){let x=maxSelects(),s=maxState();s.b=x.b?.value||s.b;s.c=x.c?.value||s.c;maxSave(s)}});maxUpdate();
+</script>
+
+<style>
+#ultraDock{position:fixed;right:14px;bottom:16px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.ultraFab{width:52px;height:52px;border:0;border-radius:50%;font-size:21px;box-shadow:0 8px 24px #0004;background:#b88a22;color:white}
+#ultraSheet{position:fixed;inset:0;z-index:10000;background:#0008;display:none;align-items:flex-end}
+#ultraSheet.open{display:flex}.ultraPanel{width:100%;max-height:82vh;overflow:auto;background:var(--card,#fff);color:inherit;border-radius:25px 25px 0 0;padding:18px}
+.ultraGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.ultraAction{padding:14px 8px;border:0;border-radius:15px;background:#8882;color:inherit;font-weight:800}
+.ultraVerseSelected{outline:2px solid #b88a22!important;border-radius:8px;background:#b88a2218!important}
+#ultraToast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);z-index:20000;background:#111;color:#fff;padding:10px 15px;border-radius:99px;display:none}
+@media(max-width:600px){.ultraGrid{grid-template-columns:repeat(2,1fr)}}
+</style>
+<div id="ultraDock"><button class="ultraFab" onclick="ultraOpen()">☰</button><button class="ultraFab" onclick="ultraPrev()">‹</button><button class="ultraFab" onclick="ultraNext()">›</button></div>
+<div id="ultraSheet" onclick="if(event.target===this)ultraClose()"><div class="ultraPanel">
+<div style="display:flex;justify-content:space-between;align-items:center"><div><b style="font-size:20px">⚡ Ferramentas ULTRA</b><div id="ultraRef" style="opacity:.65;font-size:13px">Selecione um versículo</div></div><button class="ultraAction" onclick="ultraClose()">✕</button></div>
+<div class="ultraGrid" style="margin-top:14px">
+<button class="ultraAction" onclick="ultraCopy()">📋 Copiar</button><button class="ultraAction" onclick="ultraShare()">↗ Compartilhar</button>
+<button class="ultraAction" onclick="ultraHighlight()">🖍 Marcar</button><button class="ultraAction" onclick="ultraFavorite()">★ Favoritar</button>
+<button class="ultraAction" onclick="ultraNote()">📝 Nota</button><button class="ultraAction" onclick="ultraSpeak()">🔊 Ouvir</button>
+<button class="ultraAction" onclick="ultraMulti()">☑ Multi-seleção</button><button class="ultraAction" onclick="ultraFont(1)">A+ Fonte</button>
+<button class="ultraAction" onclick="ultraFont(-1)">A− Fonte</button><button class="ultraAction" onclick="ultraNight()">🌙 Leitura noturna</button>
+<button class="ultraAction" onclick="ultraTimer()">⏱ Cronômetro</button><button class="ultraAction" onclick="ultraTop()">⬆ Topo</button>
+</div>
+<hr style="border-color:#8883;margin:16px 0"><b>📚 Organização pessoal</b>
+<div id="ultraInfo" style="margin-top:8px;line-height:1.6"></div>
+</div></div><div id="ultraToast"></div>
+<script>
+let ultraSelected=[],ultraMultiMode=false,ultraStart=Date.now();
+function ultraVerses(){return [...document.querySelectorAll('[data-verse],.verse,.versiculo,.v')].filter(e=>e.innerText.trim().length>3)}
+function ultraToast(t){let e=document.getElementById('ultraToast');e.innerText=t;e.style.display='block';setTimeout(()=>e.style.display='none',1600)}
+function ultraOpen(){document.getElementById('ultraSheet').classList.add('open');ultraInfo()}
+function ultraClose(){document.getElementById('ultraSheet').classList.remove('open')}
+function ultraText(){return ultraSelected.map(e=>e.innerText.trim()).join('\\n')}
+function ultraRef(){let b=document.querySelector('#bookSelect,select[id*=book i],select[id*=livro i]'),c=document.querySelector('#chapterSelect,select[id*=chapter i],select[id*=capitulo i]');return (b?.selectedOptions?.[0]?.text||b?.value||'Livro')+' '+(c?.value||'')}
+function ultraBind(){ultraVerses().forEach(v=>{if(v.dataset.ultra)return;v.dataset.ultra='1';v.addEventListener('click',function(){if(!ultraMultiMode)ultraSelected.forEach(x=>x.classList.remove('ultraVerseSelected'));if(!ultraMultiMode)ultraSelected=[];if(ultraSelected.includes(this)){ultraSelected=ultraSelected.filter(x=>x!==this);this.classList.remove('ultraVerseSelected')}else{ultraSelected.push(this);this.classList.add('ultraVerseSelected')}document.getElementById('ultraRef').innerText=ultraRef()+' • '+ultraSelected.length+' selecionado(s)'})})}
+setInterval(ultraBind,700);ultraBind();
+function ultraCopy(){navigator.clipboard?.writeText(ultraText());ultraToast('Copiado')}
+function ultraShare(){let t=ultraRef()+'\\n'+ultraText();if(navigator.share)navigator.share({title:ultraRef(),text:t});else{navigator.clipboard?.writeText(t);ultraToast('Texto copiado')}}
+function ultraHighlight(){ultraSelected.forEach(e=>e.style.background='#ffe58a');ultraToast('Versículo marcado')}
+function ultraFavorite(){let a=JSON.parse(localStorage.getItem('ultra_favs')||'[]');a.push({ref:ultraRef(),text:ultraText(),date:new Date().toISOString()});localStorage.setItem('ultra_favs',JSON.stringify(a));ultraToast('Salvo nos favoritos')}
+function ultraNote(){if(!ultraSelected.length)return ultraToast('Selecione um versículo');let n=prompt('Sua anotação para '+ultraRef()+':');if(n){let a=JSON.parse(localStorage.getItem('ultra_notes')||'[]');a.push({ref:ultraRef(),text:ultraText(),note:n,date:new Date().toISOString()});localStorage.setItem('ultra_notes',JSON.stringify(a));ultraToast('Anotação salva')}}
+function ultraSpeak(){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(ultraText()||document.querySelector('.reader,#reader')?.innerText||''))}
+function ultraMulti(){ultraMultiMode=!ultraMultiMode;ultraToast(ultraMultiMode?'Multi-seleção ligada':'Multi-seleção desligada')}
+function ultraFont(d){let r=document.querySelector('.reader,#reader')||document.body,s=parseFloat(getComputedStyle(r).fontSize);r.style.fontSize=Math.max(14,Math.min(34,s+d))+'px'}
+function ultraNight(){document.documentElement.style.filter=document.documentElement.style.filter?'':'sepia(.18) brightness(.72)';ultraToast('Modo noturno alternado')}
+function ultraTimer(){let m=Math.floor((Date.now()-ultraStart)/60000);alert('Tempo desta sessão de leitura: '+m+' minuto(s).')}
+function ultraTop(){scrollTo({top:0,behavior:'smooth'});ultraClose()}
+function ultraSel(){return document.querySelector('#chapterSelect,select[id*=chapter i],select[id*=capitulo i]')}
+function ultraPrev(){let s=ultraSel();if(!s)return;if(s.selectedIndex>0){s.selectedIndex--;s.dispatchEvent(new Event('change'));scrollTo({top:0,behavior:'smooth'})}}
+function ultraNext(){let s=ultraSel();if(!s)return;if(s.selectedIndex<s.options.length-1){s.selectedIndex++;s.dispatchEvent(new Event('change'));scrollTo({top:0,behavior:'smooth'})}}
+function ultraInfo(){let f=JSON.parse(localStorage.getItem('ultra_favs')||'[]').length,n=JSON.parse(localStorage.getItem('ultra_notes')||'[]').length;document.getElementById('ultraInfo').innerHTML='★ '+f+' favoritos salvos<br>📝 '+n+' anotações pessoais<br>📖 '+ultraRef()+'<br>💾 Dados salvos neste aparelho'}
+</script>
+
+
+<style id="supremaFix">
+#ultraSheet{background:rgba(0,0,0,.68)!important;backdrop-filter:blur(4px)}
+#ultraSheet .ultraPanel{
+ background:#071b29!important;color:#f5f8fb!important;
+ border:1px solid #31516a!important;box-shadow:0 -18px 50px rgba(0,0,0,.55)!important;
+}
+#ultraSheet .ultraPanel b,#ultraSheet .ultraPanel div,#ultraSheet .ultraPanel span{color:#f5f8fb!important}
+#ultraSheet .ultraAction{
+ background:#123047!important;color:#fff!important;border:1px solid #365c76!important;
+ box-shadow:none!important;
+}
+#ultraSheet .ultraAction:active{background:#1c4968!important}
+#ultraRef{color:#b9cbd8!important}
+#ultraSheet hr{border:0!important;border-top:1px solid #36566d!important}
+#ultraInfo{color:#dbe8f0!important}
+.supremaBadge{display:inline-block;background:#eeb643;color:#17202a!important;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:900}
+#supremaQuick{position:fixed;left:12px;bottom:18px;z-index:9998;display:flex;gap:7px}
+.supQ{border:1px solid #31516a;background:#071b29;color:white;border-radius:999px;padding:11px 13px;font-weight:800;box-shadow:0 7px 20px #0005}
+#supremaReaderBar{position:sticky;top:0;z-index:500;background:#071b29ee;color:#fff;padding:9px 12px;border-radius:0 0 16px 16px;display:flex;justify-content:space-between;gap:7px;align-items:center;backdrop-filter:blur(8px)}
+.supMini{border:1px solid #31516a;background:#123047;color:#fff;border-radius:12px;padding:8px 10px;font-weight:800}
+</style>
+<div id="supremaQuick">
+<button class="supQ" onclick="supBookmark()">🔖</button>
+<button class="supQ" onclick="supReadingMode()">📖</button>
+</div>
+<script>
+function supToast(t){if(typeof ultraToast==='function')ultraToast(t);else alert(t)}
+function supBookmark(){
+ let b=document.querySelector('#bookSelect,select[id*=book i],select[id*=livro i]'),
+ c=document.querySelector('#chapterSelect,select[id*=chapter i],select[id*=capitulo i]');
+ localStorage.setItem('sup_bookmark',JSON.stringify({b:b?.value,c:c?.value,scroll:scrollY,date:Date.now()}));supToast('Ponto de leitura salvo');
+}
+function supReadingMode(){
+ document.body.classList.toggle('supReading');
+ let x=document.getElementById('supReadingCss');
+ if(!x){x=document.createElement('style');x.id='supReadingCss';x.textContent='.supReading header,.supReading nav,.supReading #maxHub,.supReading #ultraDock,.supReading #supremaQuick{display:none!important}.supReading .reader,.supReading #reader{max-width:900px!important;margin:auto!important;padding:18px!important}.supReading body{line-height:1.75!important}';document.head.appendChild(x)}
+}
+function supRestore(){
+ try{let s=JSON.parse(localStorage.getItem('sup_bookmark')||'null');if(!s)return alert('Nenhum ponto salvo ainda.');let b=document.querySelector('#bookSelect,select[id*=book i],select[id*=livro i]'),c=document.querySelector('#chapterSelect,select[id*=chapter i],select[id*=capitulo i]');if(b&&s.b){b.value=s.b;b.dispatchEvent(new Event('change'))}setTimeout(()=>{c=document.querySelector('#chapterSelect,select[id*=chapter i],select[id*=capitulo i]');if(c&&s.c){c.value=s.c;c.dispatchEvent(new Event('change'))}setTimeout(()=>scrollTo({top:s.scroll||0,behavior:'smooth'}),250)},250)}catch(e){}
+}
+function supInstallBar(){
+ let r=document.querySelector('.reader,#reader');if(!r||document.getElementById('supremaReaderBar'))return;
+ let bar=document.createElement('div');bar.id='supremaReaderBar';
+ bar.innerHTML='<span><span class="supremaBadge">SUPREMA</span> Leitura</span><span><button class="supMini" onclick="ultraPrev()">‹</button> <button class="supMini" onclick="supRestore()">🔖</button> <button class="supMini" onclick="ultraNext()">›</button></span>';
+ r.prepend(bar)
+}
+setInterval(supInstallBar,900);supInstallBar();
+</script>
+
+
+<style id="realTranslationsCss">
+#multiBibleBar{border:2px solid #c59622!important}
+#multiTranslationStatus{margin-top:8px;padding:9px 11px;border-radius:12px;background:#102d42;color:#e9f3fa;font-size:12px}
+#multiTranslationStatus.ok{background:#173d2c}
+#multiTranslationStatus.err{background:#4a2020}
+</style>
+<script id="realTranslationsPatch">
+(function(){
+  const REAL_TRANSLATIONS={
+    pt:{id:'almeida',name:'Almeida 1911',flag:'🇧🇷',lang:'pt-BR'},
+    en:{id:'web',name:'World English Bible',flag:'🇺🇸',lang:'en'},
+    es:{id:'valera',name:'Reina-Valera 1909',flag:'🇪🇸',lang:'es'},
+    fr:{id:'ls1910',name:'Louis Segond 1910',flag:'🇫🇷',lang:'fr'},
+    de:{id:'luther1545',name:'Luther 1545',flag:'🇩🇪',lang:'de'},
+    it:{id:'giovanni',name:'Giovanni Diodati 1649',flag:'🇮🇹',lang:'it'}
+  };
+
+  function statusBox(){
+    let bar=document.getElementById('multiBibleBar');
+    if(!bar)return null;
+    let s=document.getElementById('multiTranslationStatus');
+    if(!s){
+      s=document.createElement('div');
+      s.id='multiTranslationStatus';
+      s.textContent='Português ativo.';
+      bar.appendChild(s);
+    }
+    return s;
+  }
+  function setStatus(msg,type=''){
+    let s=statusBox(); if(!s)return;
+    s.className=type; s.textContent=msg;
+  }
+
+  function currentLang(){
+    return document.getElementById('multiLang')?.value || localStorage.getItem('bible_language') || 'pt';
+  }
+
+  function bookNumber(){
+    let b=document.getElementById('book')?.value;
+    let idx=(typeof ALL_BOOKS!=='undefined') ? ALL_BOOKS.findIndex(x=>x.name===b) : -1;
+    return idx>=0 ? idx+1 : 1;
+  }
+
+  function extractVerses(data){
+    if(!data)return [];
+    if(Array.isArray(data.verses)){
+      return data.verses.map(v=>typeof v==='string'?v:(v.text||v.verse_text||v.content||'')).filter(Boolean);
+    }
+    if(data.chapter && Array.isArray(data.chapter.verses)){
+      return data.chapter.verses.map(v=>typeof v==='string'?v:(v.text||v.verse_text||v.content||'')).filter(Boolean);
+    }
+    if(data.book && data.book.chapter && Array.isArray(data.book.chapter.verses)){
+      return data.book.chapter.verses.map(v=>typeof v==='string'?v:(v.text||v.verse_text||v.content||'')).filter(Boolean);
+    }
+    for(const k of Object.keys(data)){
+      const v=data[k];
+      if(v && typeof v==='object'){
+        const found=extractVerses(v);
+        if(found.length)return found;
+      }
+    }
+    return [];
+  }
+
+  async function fetchTranslatedChapter(lang,bnum,chapter){
+    const tr=REAL_TRANSLATIONS[lang]||REAL_TRANSLATIONS.pt;
+    const cacheKey=`realtr_${tr.id}_${bnum}_${chapter}`;
+    try{
+      const cached=localStorage.getItem(cacheKey);
+      if(cached){
+        const arr=JSON.parse(cached);
+        if(Array.isArray(arr)&&arr.length)return arr;
+      }
+    }catch(e){}
+
+    const urls=[
+      `https://api.getbible.net/v2/${tr.id}/${bnum}/${chapter}.json`
+    ];
+    let lastErr='';
+    for(const url of urls){
+      try{
+        const r=await fetch(url,{cache:'no-store'});
+        if(!r.ok)throw new Error('HTTP '+r.status);
+        const data=await r.json();
+        const verses=extractVerses(data);
+        if(!verses.length)throw new Error('Nenhum versículo recebido');
+        try{localStorage.setItem(cacheKey,JSON.stringify(verses))}catch(e){}
+        return verses;
+      }catch(e){lastErr=String(e)}
+    }
+    throw new Error(lastErr||'Falha ao carregar tradução');
+  }
+
+  window.multiChanged=async function(){
+    const lang=currentLang();
+    localStorage.setItem('bible_language',lang);
+    document.documentElement.lang=REAL_TRANSLATIONS[lang].lang;
+    setStatus(`⏳ Carregando ${REAL_TRANSLATIONS[lang].flag} ${REAL_TRANSLATIONS[lang].name}…`);
+    await window.loadBook();
+  };
+
+  const originalLoadBook=window.loadBook;
+  const originalRenderChapter=window.renderChapter;
+
+  window.loadBook=async function(){
+    const lang=currentLang();
+    if(lang==='pt'){
+      setStatus('🇧🇷 Português — Almeida 1911','ok');
+      return await originalLoadBook();
+    }
+    let b=document.getElementById('book')?.value;
+    let old=+(document.getElementById('chapter')?.value||1);
+    if(typeof prepareChapterSelector==='function')prepareChapterSelector(b,old);
+    return await window.renderChapter();
+  };
+
+  window.renderChapter=async function(){
+    const lang=currentLang();
+    if(lang==='pt'){
+      if(document.getElementById('readerRef'))document.getElementById('readerRef').textContent=`${document.getElementById('book')?.value||''} • Almeida 1911`;
+      return originalRenderChapter();
+    }
+
+    const b=document.getElementById('book')?.value;
+    const c=+(document.getElementById('chapter')?.value||1);
+    const tr=REAL_TRANSLATIONS[lang];
+    const reader=document.getElementById('reader');
+
+    if(reader)reader.innerHTML=`<div style="padding:18px"><b>${tr.flag} ${tr.name}</b><br>Carregando ${b} ${c}…</div>`;
+    setStatus(`⏳ ${tr.flag} Carregando ${tr.name} — ${b} ${c}…`);
+
+    try{
+      const verses=await fetchTranslatedChapter(lang,bookNumber(),c);
+      if(document.getElementById('chapterHeading'))document.getElementById('chapterHeading').textContent=`${b} ${c}`;
+      if(document.getElementById('readerRef'))document.getElementById('readerRef').textContent=`${b} • ${tr.name}`;
+      if(window.selected!==undefined)window.selected=null;
+      document.getElementById('readerActions')?.classList.remove('show');
+
+      let marks=(typeof get==='function'?get('marks',{}):{});
+      reader.innerHTML=verses.map((txt,i)=>{
+        const key=`${lang}|${b}|${c}|${i+1}`;
+        return `<div class="verse ${marks[key]?'mark':''}" data-v="${i+1}" onclick="selectVerse(this,${JSON.stringify(b)},${c},${i+1})"><span class="num">${i+1}</span>${txt}</div>`;
+      }).join('');
+
+      if(typeof set==='function'){
+        set('last',[b,c]);
+        let hist=get('history',[]);hist.unshift({b,c,t:Date.now(),lang});set('history',hist.slice(0,80));
+        let reads=get('reads',{});reads[`${lang}|${b} ${c}`]=1;set('reads',reads);
+      }
+      if(typeof stats==='function')stats();
+      setStatus(`✅ ${tr.flag} ${tr.name} — ${verses.length} versículos carregados`,'ok');
+      if(typeof ultraBind==='function')setTimeout(ultraBind,50);
+      return true;
+    }catch(e){
+      reader.innerHTML=`<div style="padding:18px"><b>Não consegui carregar ${tr.name}.</b><p>Verifique a internet e toque em “Tentar novamente”.</p><button class="primary" onclick="renderChapter()">↻ Tentar novamente</button><p class="muted">${String(e).replaceAll('<','&lt;')}</p></div>`;
+      setStatus(`⚠️ Falha ao carregar ${tr.name}. Tente novamente.`,'err');
+      return false;
+    }
+  };
+
+  window.multiCompareNow=async function(){
+    const a=currentLang();
+    const b=document.getElementById('multiSecond')?.value||'en';
+    const ch=+(document.getElementById('chapter')?.value||1);
+    const bnum=bookNumber();
+    const box=document.getElementById('multiCompareText');
+    let verseNum=1;
+    if(window.ultraSelected&&ultraSelected.length){
+      verseNum=+(ultraSelected[0].dataset.v||ultraSelected[0].querySelector('.num')?.textContent||1);
+    }else if(window.selected&&selected.v){verseNum=selected.v}
+    box.innerHTML='Carregando comparação real…';
+    try{
+      const [va,vb]=await Promise.all([
+        fetchTranslatedChapter(a,bnum,ch),
+        fetchTranslatedChapter(b,bnum,ch)
+      ]);
+      box.innerHTML=
+        `<div style="padding:10px;border-radius:12px;background:#ffffff0d;margin-top:8px"><b>${REAL_TRANSLATIONS[a].flag} ${REAL_TRANSLATIONS[a].name}</b><br><b>${verseNum}</b> ${va[verseNum-1]||''}</div>`+
+        `<div style="padding:10px;border-radius:12px;background:#ffffff0d;margin-top:8px"><b>${REAL_TRANSLATIONS[b].flag} ${REAL_TRANSLATIONS[b].name}</b><br><b>${verseNum}</b> ${vb[verseNum-1]||''}</div>`;
+    }catch(e){
+      box.innerHTML='<b>Não foi possível carregar a comparação agora.</b>';
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded',()=>{
+    statusBox();
+    const sel=document.getElementById('multiLang');
+    if(sel){
+      const saved=localStorage.getItem('bible_language')||'pt';
+      sel.value=saved;
+      document.documentElement.lang=REAL_TRANSLATIONS[saved].lang;
+    }
+  });
+})();
+</script>
+
+</body></html>
